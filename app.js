@@ -115,7 +115,7 @@ function renderComparison(){
   const vals=all.map(x=>x[key]??"—");
   const numeric=vals.map(v=>typeof v==="number"?v:null);
   const max=Math.max(...numeric.filter(v=>v!==null));
-  return `<tr><td>${key}</td>${vals.map((v,i)=>`<td class="${numeric[i]!==null&&numeric[i]===max&&numeric.filter(x=>x!==null).length>1?"best":""}">${v}</td>`).join("")}</tr>`;
+  return `<tr><td>${key}</td>${vals.map((v,i)=>`<td class="${numeric[i]!==null&&numeric[i]===max&&numeric.filter(x=>x!==null).length>1?"best":""}">${key==="Official specification source"&&v!=="—"?`<a href="${v}" target="_blank" rel="noopener noreferrer">Manufacturer page ↗</a>`:v}</td>`).join("")}</tr>`;
  }).join("")}</tbody>`;
 }
 function renderAll(){renderSlots();renderLibrary();renderComparison();}
