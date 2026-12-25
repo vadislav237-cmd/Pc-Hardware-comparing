@@ -36,6 +36,11 @@ function addItem(id){
  const item=hardware.find(x=>x.id===id);
  const slot=selected.findIndex(x=>x===null);
  if(slot<0){alert("All comparison slots are full. Remove a component first.");return;}
+ const comparisonType=selected.find(x=>x!==null)?.type;
+ if(comparisonType && comparisonType!==item.type){
+  alert("You can only compare components from the same category. Clear the current selection to compare a different category.");
+  return;
+ }
  selected[slot]=item;renderAll();
 }
 function removeItem(index){selected[index]=null;renderAll();}
