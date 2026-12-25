@@ -20,7 +20,7 @@ window.HARDWARE = [
  {id:"ssd-sata",type:"SSD",name:"SU650 512GB",maker:"ADATA",price:null,performance:28,capacity:"512 GB",interface:"SATA III",read:"520 MB/s",write:"450 MB/s",release:"2017"},
  {id:"psu-rm850x",type:"PSU",name:"RM850x 850W",maker:"Corsair",price:null,performance:90,wattage:"850 W",efficiency:"80+ Gold",modular:"Fully modular",release:"2024"},
  {id:"psu-cx550",type:"PSU",name:"CX550 550W",maker:"Corsair",price:null,performance:58,wattage:"550 W",efficiency:"80+ Bronze",modular:"Non-modular",release:"2021"},
- {id:"cooler-peerless",type:"Cooling",name:"Peerless Assassin 120 SE",maker:"Thermalright",price:null,performance:85,coolingType:"Air cooler",height:"155 mm",socket:"AM4 / AM5 / LGA1700",release:"2022",heatPipes:6,fanSpeed:"Up to 1550 RPM",noise:"25.6 dBA",airflow:"66.17 CFM",specSource:"https://www.thermalright.com/product/peerless-assassin-120-se/},
+ {id:"cooler-peerless",type:"Cooling",name:"Peerless Assassin 120 SE",maker:"Thermalright",price:null,performance:85,coolingType:"Air cooler",height:"155 mm",socket:"AM4 / AM5 / LGA1700",release:"2022",heatPipes:6,fanSpeed:"Up to 1550 RPM",noise:"25.6 dBA",airflow:"66.17 CFM",specSource:"https://www.thermalright.com/product/peerless-assassin-120-se/"},
  {id:"cooler-h100i",type:"Cooling",name:"iCUE H100i 240mm",maker:"Corsair",price:null,performance:90,coolingType:"240 mm AIO",radiator:"240 mm",socket:"AM4 / AM5 / LGA1700",release:"2023"},
 
  // Additional GPU models
