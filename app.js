@@ -47,14 +47,64 @@ function renderSlots(){
  document.querySelectorAll("[data-empty]").forEach(b=>b.addEventListener("click",()=>$("#catalog").scrollIntoView({behavior:"smooth"})));
 }
 function specs(item){
- const base={Manufacturer:item.maker,"Release year":item.release,"Used sale price":money(item.price),"Sale samples":item.priceSamples??"—","Observed sale range":moneyRange(item.priceRange),"Price date":item.priceDate??"—","Price source":item.priceSource??"—","Relative performance score*":item.performance};
- if(item.type==="GPU")return {...base,Architecture:item.architecture,VRAM:item.vram,"Memory bus":item.memoryBus,"Board power":item.tdp,"Illustrative FPS (1080p)":item.fps?.[1080],"Illustrative FPS (1440p)":item.fps?.[1440],"Illustrative FPS (4K)":item.fps?.[2160]};
- if(item.type==="CPU")return {...base,Architecture:item.architecture,"Cores / threads":item.cores,Socket:item.socket,TDP:item.tdp};
- if(item.type==="RAM")return {...base,Capacity:item.capacity,Generation:item.typeName,Speed:item.speed,Latency:item.latency};
- if(item.type==="Motherboard")return {...base,Chipset:item.chipset,Socket:item.socket,Memory:item.memory,FormFactor:item.form};
- if(item.type==="SSD")return {...base,Capacity:item.capacity,Interface:item.interface,"Sequential read":item.read,"Sequential write":item.write};
- if(item.type==="PSU")return {...base,"Rated power":item.wattage,Efficiency:item.efficiency,Modularity:item.modular};
- return {...base,Type:item.coolingType,Dimensions:item.height||item.radiator,Compatibility:item.socket};
+ const base={
+  Manufacturer:item.maker,
+  "Release year":item.release,
+  "Used sale price":money(item.price),
+  "Sale samples":item.priceSamples??"—",
+  "Observed sale range":moneyRange(item.priceRange),
+  "Price date":item.priceDate??"—",
+  "Price source":item.priceSource??"—",
+  "Relative performance score*":item.performance,
+  "Official specification source":item.specSource??"—"
+ };
+ if(item.type==="GPU")return {...base,
+  Architecture:item.architecture,VRAM:item.vram,"Memory type":item.vram?.split(" ").slice(1).join(" "),
+  "Memory bus":item.memoryBus,"Memory speed":item.memorySpeed,"Memory bandwidth":item.memoryBandwidth,
+  "GPU base clock":item.baseClock,"Game clock":item.gameClock,"Boost clock":item.boostClock,
+  "CUDA cores":item.cudaCores,"Stream processors":item.streamProcessors,"Compute units":item.computeUnits,
+  "Infinity Cache":item.infinityCache,"Board power":item.tdp,"PCIe interface":item.pcie,
+  "Illustrative FPS (1080p)":item.fps?.[1080],"Illustrative FPS (1440p)":item.fps?.[1440],"Illustrative FPS (4K)":item.fps?.[2160]
+ };
+ if(item.type==="CPU")return {...base,
+  Architecture:item.architecture,"Cores / threads":item.cores,Socket:item.socket,
+  "Base clock":item.baseClock,"Boost clock":item.boostClock,
+  "L1 cache":item.l1Cache,"L2 cache":item.l2Cache,"L3 cache":item.l3Cache,
+  "Memory support":item.memorySupport,"Max temperature":item.maxTemp,
+  "Processor base power":item.tdp,"Maximum turbo power":item.maxTurboPower
+ };
+ if(item.type==="RAM")return {...base,
+  Capacity:item.capacity,Generation:item.typeName,
+  "Transfer rate":item.speed, "CAS latency":item.latency,
+  "Voltage":item.voltage,"Bandwidth":item.bandwidth,"Profile":item.profile,
+  "Memory channels":item.channels
+ };
+ if(item.type==="Motherboard")return {...base,
+  Chipset:item.chipset,Socket:item.socket,Memory:item.memory,FormFactor:item.form,
+  "Memory slots":item.memorySlots,"Maximum memory":item.maxMemory,
+  "Memory overclock support":item.memoryOC,"PCIe slots":item.pcieSlots,
+  "PCIe interface":item.pcie,"M.2 slots":item.m2Slots,"SATA ports":item.sataPorts,
+  "Networking":item.networking,"Wi-Fi":item.wifi
+ };
+ if(item.type==="SSD")return {...base,
+  Capacity:item.capacity,Interface:item.interface,
+  "Sequential read":item.read,"Sequential write":item.write,
+  "Random read IOPS":item.randomRead,"Random write IOPS":item.randomWrite,
+  "Endurance (TBW)":item.tbw,"NAND type":item.nand,"DRAM cache":item.dram,
+  Warranty:item.warranty
+ };
+ if(item.type==="PSU")return {...base,
+  "Rated power":item.wattage,Efficiency:item.efficiency,
+  Modularity:item.modular,"ATX standard":item.atx,
+  "12V-2x6 / 12VHPWR":item.gpuConnector,"Fan size":item.fan,
+  "Protection features":item.protections
+ };
+ return {...base,
+  Type:item.coolingType,"Heatsink / radiator dimensions":item.height||item.radiator,
+  Compatibility:item.socket,"Heat pipes":item.heatPipes,
+  "Fan speed":item.fanSpeed,"Noise level":item.noise,
+  "Airflow":item.airflow,"Pump speed":item.pumpSpeed
+ };
 }
 function renderComparison(){
  const items=selected.filter(Boolean), section=$("#comparisonSection");
