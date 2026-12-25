@@ -8,7 +8,7 @@ let selected = [null,null,null];
 const $ = s => document.querySelector(s);
 const hardware = window.HARDWARE;
 
-function money(value){return value == null ? "—" : "$"+Number(value).toLocaleString("en-US");}
+function money(value){return value == null ? "—" : Number(value).toLocaleString("cs-CZ")+" Kč";}
 function currentItems(){return hardware.filter(x=>x.type===activeCategory);}
 function renderLibrary(){
  const query=$("#searchInput").value.toLowerCase();
@@ -22,7 +22,7 @@ function renderLibrary(){
    <div class="card-head"><span class="type-tag">${item.type}</span><span class="card-symbol">${icons[item.type]||"◇"}</span></div>
    <h3>${item.name}</h3><div class="maker">${item.maker}</div>
    <div class="card-specs"><div><b>${item.performance ?? "—"}</b>Relative score*</div><div><b>${item.vram||item.cores||item.capacity||item.wattage||item.coolingType||"—"}</b>${item.type==="GPU"?"VRAM":item.type==="CPU"?"Cores / threads":item.type==="RAM"||item.type==="SSD"?"Capacity":item.type==="PSU"?"Rated power":"Type"}</div></div>
-   <div class="card-bottom"><span class="price">${money(item.price)}</span><button class="add-btn" data-add="${item.id}" ${selected.some(x=>x&&x.id===item.id)?"disabled":""}>${selected.some(x=>x&&x.id===item.id)?"Added":"＋ Compare"}</button></div>
+   <div class="card-bottom"><span class="price">${money(item.price)}<small>${item.priceSamples ? `${item.priceSamples} completed sale${item.priceSamples===1?"":"s"}` : "No verified sale data"}</small></span><button class="add-btn" data-add="${item.id}" ${selected.some(x=>x&&x.id===item.id)?"disabled":""}>${selected.some(x=>x&&x.id===item.id)?"Added":"＋ Compare"}</button></div>
   </article>`).join(""):`<div class="empty-state">No components found. Try another search.</div>`;
  document.querySelectorAll("[data-add]").forEach(btn=>btn.addEventListener("click",()=>addItem(btn.dataset.add)));
 }
@@ -41,7 +41,7 @@ function renderSlots(){
  document.querySelectorAll("[data-empty]").forEach(b=>b.addEventListener("click",()=>$("#catalog").scrollIntoView({behavior:"smooth"})));
 }
 function specs(item){
- const base={Manufacturer:item.maker,"Release year":item.release,"Estimated price":money(item.price),"Relative performance score*":item.performance};
+ const base={Manufacturer:item.maker,"Release year":item.release,"Used sale price":money(item.price),"Sale samples":item.priceSamples??"—","Observed sale range":item.priceRange??"—","Price date":item.priceDate??"—","Price source":item.priceSource??"—","Relative performance score*":item.performance};
  if(item.type==="GPU")return {...base,Architecture:item.architecture,VRAM:item.vram,"Memory bus":item.memoryBus,"Board power":item.tdp,"Illustrative FPS (1080p)":item.fps?.[1080],"Illustrative FPS (1440p)":item.fps?.[1440],"Illustrative FPS (4K)":item.fps?.[2160]};
  if(item.type==="CPU")return {...base,Architecture:item.architecture,"Cores / threads":item.cores,Socket:item.socket,TDP:item.tdp};
  if(item.type==="RAM")return {...base,Capacity:item.capacity,Generation:item.typeName,Speed:item.speed,Latency:item.latency};
