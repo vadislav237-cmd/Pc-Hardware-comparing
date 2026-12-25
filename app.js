@@ -8,7 +8,13 @@ let selected = [null,null,null];
 const $ = s => document.querySelector(s);
 const hardware = window.HARDWARE;
 
-function money(value){return value == null ? "—" : Number(value).toLocaleString("cs-CZ")+" Kč";}
+const CZK_PER_EUR = 24.493; // ECB reference rate, 24 Dec 2026
+function money(value){return value == null ? "—" : (Number(value)/CZK_PER_EUR).toLocaleString("en-IE",{style:"currency",currency:"EUR",maximumFractionDigits:2});}
+function moneyRange(value){
+ if(!value) return "—";
+ const nums=[...String(value).matchAll(/[\d,]+/g)].map(m=>Number(m[0].replace(/,/g,"")));
+ return nums.length ? nums.map(n=>money(n)).join(" – ") : value;
+}
 function currentItems(){return hardware.filter(x=>x.type===activeCategory);}
 function renderLibrary(){
  const query=$("#searchInput").value.toLowerCase();
@@ -41,7 +47,7 @@ function renderSlots(){
  document.querySelectorAll("[data-empty]").forEach(b=>b.addEventListener("click",()=>$("#catalog").scrollIntoView({behavior:"smooth"})));
 }
 function specs(item){
- const base={Manufacturer:item.maker,"Release year":item.release,"Used sale price":money(item.price),"Sale samples":item.priceSamples??"—","Observed sale range":item.priceRange??"—","Price date":item.priceDate??"—","Price source":item.priceSource??"—","Relative performance score*":item.performance};
+ const base={Manufacturer:item.maker,"Release year":item.release,"Used sale price":money(item.price),"Sale samples":item.priceSamples??"—","Observed sale range":moneyRange(item.priceRange),"Price date":item.priceDate??"—","Price source":item.priceSource??"—","Relative performance score*":item.performance};
  if(item.type==="GPU")return {...base,Architecture:item.architecture,VRAM:item.vram,"Memory bus":item.memoryBus,"Board power":item.tdp,"Illustrative FPS (1080p)":item.fps?.[1080],"Illustrative FPS (1440p)":item.fps?.[1440],"Illustrative FPS (4K)":item.fps?.[2160]};
  if(item.type==="CPU")return {...base,Architecture:item.architecture,"Cores / threads":item.cores,Socket:item.socket,TDP:item.tdp};
  if(item.type==="RAM")return {...base,Capacity:item.capacity,Generation:item.typeName,Speed:item.speed,Latency:item.latency};
