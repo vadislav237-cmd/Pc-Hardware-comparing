@@ -7,7 +7,7 @@ const translations = {
   "01 / BUILD YOUR COMPARISON":"01 / BUILD YOUR COMPARISON","Choose your hardware":"Choose your hardware","Clear all":"Clear all","Add a component":"Add a component","Select from the library below":"Select from the library below",
   "02 / HARDWARE LIBRARY":"02 / HARDWARE LIBRARY","Search components...":"Search components...","Name A–Z":"Name A–Z","Price: low to high":"Price: low to high","Performance: high to low":"Performance: high to low","components":"components","DEMO DATA · VERIFY BEFORE BUYING":"DEMO DATA · VERIFY BEFORE BUYING",
   "Relative score*":"Relative score*","VRAM":"VRAM","Cores / threads":"Cores / threads","Capacity":"Capacity","Rated power":"Rated power","Type":"Type","Added":"Added","＋ Compare":"＋ Compare","No verified sale data":"No verified sale data","completed sale":"completed sale","completed sales":"completed sales",
-  "${tr("No components found. Try another search.")}":"No components found. Try another search.","All comparison slots are full. Remove a component first.":"All comparison slots are full. Remove a component first.","You can only compare components from the same category. Clear the current selection to compare a different category.":"You can only compare components from the same category. Clear the current selection to compare a different category.",
+  "No components found. Try another search.":"No components found. Try another search.","All comparison slots are full. Remove a component first.":"All comparison slots are full. Remove a component first.","You can only compare components from the same category. Clear the current selection to compare a different category.":"You can only compare components from the same category. Clear the current selection to compare a different category.",
   "03 / SIDE-BY-SIDE ANALYSIS":"03 / SIDE-BY-SIDE ANALYSIS","Specification comparison":"Specification comparison","Specification":"Specification","Manufacturer page ↗":"Manufacturer page ↗","Performance figures are illustrative reference values, not guaranteed FPS. Results vary by game, resolution, settings, drivers and system configuration.":"Performance figures are illustrative reference values, not guaranteed FPS. Results vary by game, resolution, settings, drivers and system configuration.","Independent hardware comparison workspace":"Independent hardware comparison workspace",
   "Manufacturer":"Manufacturer","Release year":"Release year","Used sale price":"Used sale price","Sale samples":"Sale samples","Observed sale range":"Observed sale range","Price date":"Price date","Price source":"Price source","Relative performance score*":"Relative performance score*","Official specification source":"Official specification source",
   "Architecture":"Architecture","Memory type":"Memory type","Memory bus":"Memory bus","Memory speed":"Memory speed","Memory bandwidth":"Memory bandwidth","GPU base clock":"GPU base clock","Game clock":"Game clock","Boost clock":"Boost clock","CUDA cores":"CUDA cores","Stream processors":"Stream processors","Compute units":"Compute units","Infinity Cache":"Infinity Cache","Board power":"Board power","PCIe interface":"PCIe interface","Illustrative FPS (1080p)":"Illustrative FPS (1080p)","Illustrative FPS (1440p)":"Illustrative FPS (1440p)","Illustrative FPS (4K)":"Illustrative FPS (4K)",
@@ -36,8 +36,6 @@ function setLanguage(language){
  document.querySelectorAll("[data-lang]").forEach(button=>button.classList.toggle("active",button.dataset.lang===currentLanguage));
  applyStaticTranslations();
  renderAll();
-applyStaticTranslations();
-setLanguage(currentLanguage);
 }
 function applyStaticTranslations(){
  const set=(selector,value)=>{const el=$(selector);if(el)el.textContent=tr(value);};
@@ -215,3 +213,5 @@ $("#searchInput").addEventListener("input",renderLibrary);
 $("#sortSelect").addEventListener("change",renderLibrary);
 $("#clearBtn").addEventListener("click",()=>{selected=[null,null,null];renderAll();});
 renderAll();
+applyStaticTranslations();
+setLanguage(currentLanguage);
