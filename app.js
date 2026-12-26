@@ -1,7 +1,7 @@
 
 const translations = {
  en: {
-  "Graphics cards":"Graphics cards","Processors":"Processors","Memory":"Memory","Motherboards":"Motherboards","SSD storage":"SSD storage","Power supplies":"Power supplies","Cooling":"Cooling",
+  "Graphics cards":"Graphics cards","Processors":"Processors","Memory":"Memory","Motherboards":"Motherboards","SSD storage":"SSD storage","Power supplies":"Power supplies","Cooling":"Cooling","GPU":"GPU","CPU":"CPU","RAM":"RAM","Motherboard":"Motherboard","SSD":"SSD","PSU":"PSU",
   "WORKSPACE":"WORKSPACE","Compare":"Compare","Hardware library":"Hardware library","COMPONENTS":"COMPONENTS","Local demo database":"Local demo database","External data: not connected":"External data: not connected",
   "Workspace":"Workspace","Compare hardware":"Compare hardware","HARDWARE INTELLIGENCE":"HARDWARE INTELLIGENCE","Compare components.":"Compare components.","Find the right hardware. Compare specs. Make smarter upgrades.":"Find the right hardware. Compare specs. Make smarter upgrades.","Comparison workspace":"Comparison workspace",
   "01 / BUILD YOUR COMPARISON":"01 / BUILD YOUR COMPARISON","Choose your hardware":"Choose your hardware","Clear all":"Clear all","Add a component":"Add a component","Select from the library below":"Select from the library below",
@@ -14,7 +14,7 @@ const translations = {
   "Base clock":"Base clock","L1 cache":"L1 cache","L2 cache":"L2 cache","L3 cache":"L3 cache","Memory support":"Memory support","Max temperature":"Max temperature","Processor base power":"Processor base power","Maximum turbo power":"Maximum turbo power","Generation":"Generation","Transfer rate":"Transfer rate","CAS latency":"CAS latency","Voltage":"Voltage","Bandwidth":"Bandwidth","Profile":"Profile","Memory channels":"Memory channels","Chipset":"Chipset","Socket":"Socket","Memory":"Memory","FormFactor":"Form factor","Memory slots":"Memory slots","Maximum memory":"Maximum memory","Memory overclock support":"Memory overclock support","PCIe slots":"PCIe slots","M.2 slots":"M.2 slots","SATA ports":"SATA ports","Networking":"Networking","Wi-Fi":"Wi-Fi","Interface":"Interface","Sequential read":"Sequential read","Sequential write":"Sequential write","Random read IOPS":"Random read IOPS","Random write IOPS":"Random write IOPS","Endurance (TBW)":"Endurance (TBW)","NAND type":"NAND type","DRAM cache":"DRAM cache","Warranty":"Warranty","Efficiency":"Efficiency","Modularity":"Modularity","ATX standard":"ATX standard","12V-2x6 / 12VHPWR":"12V-2x6 / 12VHPWR","Fan size":"Fan size","Protection features":"Protection features","Heatsink / radiator dimensions":"Heatsink / radiator dimensions","Compatibility":"Compatibility","Heat pipes":"Heat pipes","Fan speed":"Fan speed","Noise level":"Noise level","Airflow":"Airflow","Pump speed":"Pump speed"
  },
  ru: {
-  "Graphics cards":"Видеокарты","Processors":"Процессоры","Memory":"Оперативная память","Motherboards":"Материнские платы","SSD storage":"SSD-накопители","Power supplies":"Блоки питания","Cooling":"Охлаждение",
+  "Graphics cards":"Видеокарты","Processors":"Процессоры","Memory":"Оперативная память","Motherboards":"Материнские платы","SSD storage":"SSD-накопители","Power supplies":"Блоки питания","Cooling":"Охлаждение","GPU":"Видеокарта","CPU":"Процессор","RAM":"ОЗУ","Motherboard":"Материнская плата","SSD":"SSD","PSU":"Блок питания",
   "WORKSPACE":"РАБОЧЕЕ ПРОСТРАНСТВО","Compare":"Сравнение","Hardware library":"Каталог комплектующих","COMPONENTS":"КОМПОНЕНТЫ","Local demo database":"Локальная демо-база","External data: not connected":"Внешние данные не подключены",
   "Workspace":"Рабочее пространство","Compare hardware":"Сравнение комплектующих","HARDWARE INTELLIGENCE":"АНАЛИЗ КОМПЛЕКТУЮЩИХ","Compare components.":"Сравнивай комплектующие.","Find the right hardware. Compare specs. Make smarter upgrades.":"Подбирай комплектующие, сравнивай характеристики и планируй апгрейд.","Comparison workspace":"Рабочая область сравнения",
   "01 / BUILD YOUR COMPARISON":"01 / СОЗДАНИЕ СРАВНЕНИЯ","Choose your hardware":"Выбери комплектующие","Clear all":"Очистить всё","Add a component":"Добавить компонент","Select from the library below":"Выбери из каталога ниже",
@@ -44,6 +44,8 @@ function applyStaticTranslations(){
  set(".side-label","WORKSPACE");
  const sideLabels=document.querySelectorAll(".side-label");
  if(sideLabels[1])sideLabels[1].textContent=tr("COMPONENTS");
+ const categoryButtons=document.querySelectorAll("[data-category]");
+ categoryButtons.forEach(button=>{const type=button.dataset.category;const icon=button.querySelector("span")?.outerHTML||"";button.innerHTML=icon+" "+tr(categories[type]);});
  const nav=document.querySelectorAll(".nav:not(.categories) .nav-item");
  if(nav[0])nav[0].innerHTML="<span>▦</span> "+tr("Compare");
  if(nav[1])nav[1].innerHTML="<span>▤</span> "+tr("Hardware library");
